@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestion des Produits - Quincaillerie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "accent": "#F58220"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex w-64 flex-col border-r border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-background-dark">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Company logo for Quincaillerie" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC7FVxI-PrU3Xot726vWILVQ3JtETSAD8UIby-I8gfkcMjiv_p9KETusNo3Z5StAMmNt_e1kV9AGQP12ewEr0-wNTO59zOQUz28EMXFER3fbyAN4TGN_yXTEC1JK4XDUkxk2Z4R6T-Wtxihh82EoVxbXWzftv6c-BBvkZvojS1yU5zD3AzwMr3sdnbk0Gu6R_ZmB7BNt98dyAcVeyoRg2KAIxL5DrfgX1p2Df965Jh3qimWEEm-1y5GflzIgcKblImrDNr4k7-PmJY");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-slate-100 text-base font-medium leading-normal">Quincaillerie</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Dakar, Sénégal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Tableau de bord</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Gestion des Produits</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<p class="text-sm font-medium leading-normal">Ventes</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<p class="text-sm font-medium leading-normal">Rapports</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Paramètres</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Aide</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="mx-auto max-w-7xl">
+<!-- PageHeading -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-slate-900 dark:text-slate-50 text-3xl font-black leading-tight tracking-tight">Gestion des Produits</h1>
+<p class="text-slate-600 dark:text-slate-400 text-base font-normal leading-normal">Ajoutez, modifiez et supprimez des produits de votre inventaire.</p>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide shadow-sm hover:bg-primary/90">
+<span class="material-symbols-outlined">add</span>
+<span class="truncate">Ajouter un Produit</span>
+</button>
+</div>
+<!-- Search and Filters -->
+<div class="mt-8 flex flex-wrap items-center gap-4">
+<!-- SearchBar -->
+<div class="flex-grow">
+<label class="flex flex-col w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+<div class="text-slate-500 dark:text-slate-400 flex border border-r-0 border-slate-200 dark:border-slate-700 bg-white dark:bg-background-dark items-center justify-center pl-3 rounded-l-lg">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-200 dark:border-slate-700 bg-white dark:bg-background-dark h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 pl-2 text-sm font-normal leading-normal" placeholder="Rechercher par nom ou code produit..." value=""/>
+</div>
+</label>
+</div>
+<!-- Chips / Filters -->
+<div class="flex gap-3">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-slate-800 dark:border-slate-700 border border-slate-200 px-4 hover:bg-slate-50 dark:hover:bg-slate-700">
+<p class="text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal">Catégorie</p>
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-slate-800 dark:border-slate-700 border border-slate-200 px-4 hover:bg-slate-50 dark:hover:bg-slate-700">
+<p class="text-slate-700 dark:text-slate-200 text-sm font-medium leading-normal">Fournisseur</p>
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="mt-6 flow-root">
+<div class="overflow-x-auto">
+<div class="inline-block min-w-full align-middle">
+<div class="overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+<table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Nom du Produit</th>
+<th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Prix d'Achat (XOF)</th>
+<th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Prix de Vente (XOF)</th>
+<th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Stock</th>
+<th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Seuil d'Alerte</th>
+<th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Catégorie</th>
+<th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Fournisseur</th>
+<th class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+<tr>
+<td class="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900 dark:text-slate-100">Marteau</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">3,500</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">5,000</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm">
+<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300">
+<span class="mr-1.5 h-2 w-2 rounded-full bg-green-500"></span>
+                                                    En stock (50)
+                                                </span>
+</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">10</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Outils manuels</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Brico Distribution</td>
+<td class="whitespace-nowrap px-4 py-4 text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900 dark:text-slate-100">Tournevis cruciforme</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">1,500</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">2,500</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm">
+<span class="inline-flex items-center rounded-full bg-accent/20 px-2.5 py-0.5 text-xs font-medium text-accent dark:bg-accent/30 dark:text-accent/80">
+<span class="mr-1.5 h-2 w-2 rounded-full bg-accent"></span>
+                                                    Stock faible (12)
+                                                </span>
+</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">15</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Outils manuels</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">SEN Outillage</td>
+<td class="whitespace-nowrap px-4 py-4 text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900 dark:text-slate-100">Sac de ciment 50kg</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">4,000</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">5,500</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm">
+<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300">
+<span class="mr-1.5 h-2 w-2 rounded-full bg-green-500"></span>
+                                                    En stock (120)
+                                                </span>
+</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">20</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Matériaux</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Ciments du Sahel</td>
+<td class="whitespace-nowrap px-4 py-4 text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900 dark:text-slate-100">Peinture blanche 10L</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">12,000</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">15,000</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm">
+<span class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800 dark:bg-red-900/40 dark:text-red-300">
+<span class="mr-1.5 h-2 w-2 rounded-full bg-red-500"></span>
+                                                    Rupture de stock (0)
+                                                </span>
+</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">5</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Peinture</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Seigneurie</td>
+<td class="whitespace-nowrap px-4 py-4 text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="whitespace-nowrap px-4 py-4 text-sm font-medium text-slate-900 dark:text-slate-100">Boîte de 100 vis</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">800</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">1,200</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm">
+<span class="inline-flex items-center rounded-full bg-accent/20 px-2.5 py-0.5 text-xs font-medium text-accent dark:bg-accent/30 dark:text-accent/80">
+<span class="mr-1.5 h-2 w-2 rounded-full bg-accent"></span>
+                                                    Stock faible (45)
+                                                </span>
+</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">50</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Visserie</td>
+<td class="whitespace-nowrap px-4 py-4 text-sm text-slate-600 dark:text-slate-400">Brico Distribution</td>
+<td class="whitespace-nowrap px-4 py-4 text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary"><span class="material-symbols-outlined text-base">edit</span></button>
+<button class="p-1 text-slate-500 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-500"><span class="material-symbols-outlined text-base">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<nav aria-label="Pagination" class="mt-6 flex items-center justify-between border-t border-slate-200 px-2 py-3 dark:border-slate-800">
+<div class="hidden sm:block">
+<p class="text-sm text-slate-600 dark:text-slate-400">
+                            Affiche
+                            <span class="font-medium">1</span>
+                            à
+                            <span class="font-medium">5</span>
+                            sur
+                            <span class="font-medium">25</span>
+                            résultats
+                        </p>
+</div>
+<div class="flex flex-1 justify-between sm:justify-end">
+<a class="relative inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700" href="#">Précédent</a>
+<a class="relative ml-3 inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700" href="#">Suivant</a>
+</div>
+</nav>
+</div>
+</main>
+</div>
+</body></html>
